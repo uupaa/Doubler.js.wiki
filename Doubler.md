@@ -11,7 +11,7 @@
 | Mac Safari          | NULL, BOM                 |
 | Mac Chrome          | NULL, BOM, SurrogatePairs |
 
-## Doubler code point and escape characters
+## Doubler code point
 
 | source       | Doubler.encode   | note           |
 |--------------|------------------|----------------|
@@ -32,9 +32,9 @@
 | [0xff, 0xfe] | [0x0020, 0x7ffe] | BOM            |
 | [0xff, 0xff] | [0x0020, 0x7fff] | BOM            |
 |--------------|------------------|----------------|
-| [0x00]       | [0x0020, 0x9000] | tail byte      |
+| [0x00] end   | [0x0020, 0x9000] | tail byte      |
 |   :          |                  |                |
-| [0xff]       | [0x0020, 0x90ff] | tail byte      |
+| [0xff] end   | [0x0020, 0x90ff] | tail byte      |
 
 
 <a name="Doubler.encode">
