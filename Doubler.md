@@ -1,5 +1,8 @@
 # Doubler.js
 
+Doubler.js は SQLite に指定可能な UTF16 の文字列を生成します。
+
+Base64 を SQLite に設定する場合に比べて、より効率的にストレージを利用できます。
 
 ## Mobile Browser unavailable UTF16 words:
 
