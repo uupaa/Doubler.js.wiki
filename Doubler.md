@@ -13,32 +13,28 @@
 
 ## Doubler code point and escape characters
 
-| source   | Doubler.encode   | code point     |
-|----------|------------------|----------------|
-| [0x0000] | [0x0020, 0x8000] | null           |
-| [0x0001] | [0x0001]         |                |
-|    :     |                  |                |
-| [0x001f] | [0x001f]         |                |
-| [0x0020] | [0x0020, 0x8020] | escape 0x20    |
-| [0x0021] | [0x0021]         |                |
-|    :     |                  |                |
-| [0xd7ff] | [0xd7ff]         |                |
-| [0xd800] | [0x0020, 0x5800] | SurrogatePairs |
-|    :     |                  |                |
-| [0xdfff] | [0x0020, 0x5fff] | SurrogatePairs |
-| [0xe000] | [0xe000]         |                |
-|    :     |                  |                |
-| [0xfffd] | [0xfffd]         |                |
-| [0xfffe] | [0x0020, 0x7ffe] | BOM            |
-| [0xffff] | [0x0020, 0x7fff] | BOM            |
-
-### tail byte
-
-| source | Doubler.encode   |
-|--------|------------------|
-| [0x00] | [0x0020, 0x9000] |
-|   :    |                  |
-| [0xff] | [0x0020, 0x90ff] |
+| source       | Doubler.encode   | note           |
+|--------------|------------------|----------------|
+| [0x00, 0x00] | [0x0020, 0x8000] | null           |
+| [0x00, 0x01] | [0x0001]         |                |
+|    :         |                  |                |
+| [0x00, 0x1f] | [0x001f]         |                |
+| [0x00, 0x20] | [0x0020, 0x8020] | escape 0x20    |
+| [0x00, 0x21] | [0x0021]         |                |
+|    :         |                  |                |
+| [0xd7, 0xff] | [0xd7ff]         |                |
+| [0xd8, 0x00] | [0x0020, 0x5800] | SurrogatePairs |
+|    :         |                  |                |
+| [0xdf, 0xff] | [0x0020, 0x5fff] | SurrogatePairs |
+| [0xe0, 0x00] | [0xe000]         |                |
+|    :         |                  |                |
+| [0xff, 0xfd] | [0xfffd]         |                |
+| [0xff, 0xfe] | [0x0020, 0x7ffe] | BOM            |
+| [0xff, 0xff] | [0x0020, 0x7fff] | BOM            |
+|--------------|------------------|----------------|
+| [0x00]       | [0x0020, 0x9000] | tail byte      |
+|   :          |                  |                |
+| [0xff]       | [0x0020, 0x90ff] | tail byte      |
 
 
 <a name="Doubler.encode">
