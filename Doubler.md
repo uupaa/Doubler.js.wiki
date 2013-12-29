@@ -13,7 +13,7 @@
 
 ## Doubler code point and escape characters
 
- | source | Doubler.encode | Doubler.decode            |                |
+ | source | Doubler.encode | Doubler.decode            | code point     |
  |--------|----------------|---------------------------|----------------|
  | 0x0000 | 0x0020, 0x8000 | 0x8000 - 0x8000 -> 0x0000 | null           |
  | 0x0001 | 0x0001         |                           |                |
@@ -29,10 +29,11 @@
  | 0xe000 | 0xe000         |                           |                |
  |    :   |                |                           |                |
  | 0xfffd | 0xfffd         |                           |                |
- | 0xfffe | 0x0020, 0x7ffe | 0x7ffe | 0x8000 -> 0xfffe | BOM            |
- | 0xffff | 0x0020, 0x7fff | 0x7fff | 0x8000 -> 0x7fff | BOM            |
+ | 0xfffe | 0x0020, 0x7ffe | 0x7ffe + 0x8000 -> 0xfffe | BOM            |
+ | 0xffff | 0x0020, 0x7fff | 0x7fff + 0x8000 -> 0x7fff | BOM            |
 
 ### tail byte
+
  | source | Doubler.encode | Doubler.decode            |
  |--------|----------------|---------------------------|
  | 0x00   | 0x0020, 0x9000 | 0x9000 - 0x9000 -> 0x00   |
