@@ -56,12 +56,12 @@ Doubler.encode は、 0x0040 (@ アットマーク) をエスケープコード�
 <a name="Doubler.encode">
 ## Doubler.encode
 
-Doubler.encode(source:Uint8ByteArray):Uint16DoublerPackedDataArray は、ByteArray を Doubler にエンコードします。
+Doubler.encode(source:ByteArray):WordArray は、ByteArray を WordArray にエンコードします。
 
 
 <a name="Doubler.decode">
 ## Doubler.decode
 
-Doubler.decode(source:Uint16DoublerPackedDataArray):Uint8ByteArray は、Doubler を ByteArray にデコードします。
+Doubler.decode(source:WordArray):ByteArray は、WordArray を ByteArray にデコードします。
 
 
