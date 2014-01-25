@@ -64,4 +64,34 @@ Doubler.encode(source:ByteArray):WordArray は、ByteArray を WordArray にエ�
 
 Doubler.decode(source:WordArray):ByteArray は、WordArray を ByteArray にデコードします。
 
+# Doubler vs Base64 vs HexEncode
 
+## Chrome
+
+| test case         | encode | decode | encode + decode | note     |
+|-------------------|--------|--------|--------|-----------------|
+| testBase64_100KB    | 1 ms |   2 ms |   3 ms | use Base64.js (Browser::window.btoa) |
+| testDoubler_100KB   | 2 ms |   3 ms |   5 ms |                 |
+| testHexEncode_100KB | 3 ms |        |        |                 |
+| testBase64_1MB    |   6 ms |  16 ms |  22 ms | use Base64.js (Browser::window.btoa) |
+| testDoubler_1MB   |  10 ms |  32 ms |  42 ms |                 |
+| testHexEncode_1MB | 230 ms |        |        |                 |
+| testBase64_5MB    |  30 ms |  75 ms | 105 ms | use Base64.js (Browser::window.btoa) |
+| testDoubler_5MB   |  66 ms | 167 ms | 233 ms |                 |
+| testHexEncode_5MB | 845 ms |        |        |                 |
+
+## Node.js
+
+| test case         |  encode | decode | encode + decode | note       |
+|-------------------|---------|--------|--------|------------|
+| testBase64_100KB    |   2 ms |   1 ms |  3 ms | use Base64.js (Node.js::Buffer) |
+| testDoubler_100KB   |   2 ms |   2 ms |  4 ms |            |
+| testHexEncode_100KB |  14 ms |        |       |            |
+| testBase64_1MB    |   18 ms |   5 ms |  23 ms | use Base64.js (Node.js::Buffer) |
+| testDoubler_1MB   |   34 ms |  78 ms | 112 ms |            |
+| testHexEncode_1MB |  233 ms |        |        |            |
+| testBase64_5MB    |   92 ms |  36 ms | 128 ms | use Base64.js (Node.js::Buffer) |
+| testDoubler_5MB   |  144 ms | 338 ms | 482 ms |            |
+| testHexEncode_5MB |  980 ms |        |        |            |
+
+Node.js has not global.atob and global.btoa functions.
