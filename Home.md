@@ -1,21 +1,11 @@
 Doubler は Uint8Array(0x00 - 0xFF) から数値を2個づつ取り出し、Uint16Array(0x0000 - 0xFFFF) にパックします。
-パック後の値は、UTF16セーフな値になります。
-
-## API
-
-```js
-var Doubler = {
-    "encode":   Doubler_encode, // Doubler.encode(source:Uint8Array):Uint16Array
-    "decode":   Doubler_decode  // Doubler.decode(source:Uint16Array):Uint8Array
-};
-```
-
+パック後の値は、UTF16 セーフで SQLiteセーフ な値になります。
 
 ## Benchmark
 
 ブラウザで画像をWebSQL(SQLite)にキャッシュするケースでは、Base64 に比べて2〜2.5倍のデータを保存可能になり、デコードは2〜5倍速になります。
 
-### Chrome 39
+### Benchmark score in Chrome 39
 
 | Codec   | Encode | Decode | Data Size |  エンコード後のサイズ  |
 |---------|--------|--------|-----------|------------------------|
@@ -26,7 +16,7 @@ var Doubler = {
 | Base64  | 27 ms  | 78 ms  | 5 MB      |  133% (増える)         |
 | Doubler | 19 ms  | 14 ms  | 5 MB      |  51%  (半分に)         |
 
-### Node.js 0.10.33
+### Benchmark score in Node.js 0.10.33
 
 参考までに Node.js でのスコアはこちらになります。  
 Node.js には global.atob と global.btoa が存在しないため、Codec.Base64.encode と Codec.Base64.decode を使用しています。
@@ -44,8 +34,8 @@ Node.js には global.atob と global.btoa が存在しないため、Codec.Base
 
 ### Mobile Browser unavailable UTF16 words:
 
-SQLite に保存できない文字を調査したところ以下のようになっていました。  
-Doubler ではこれらを全て回避するように符号化を行います。
+ブラウザに搭載されている WebSQL(SQLite)に利用不能な文字種は以下の通りです。  
+Doubler はこれらの文字種を回避するように設計されており、Base64 を使ったエンコード比べ、高速/高効率にデータを符号化できます。
 
 | Browser             | Unavailable UTF16 words   |
 |---------------------|---------------------------|
