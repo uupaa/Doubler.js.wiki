@@ -1,5 +1,5 @@
-Doubler は Uint8Array(0x00 - 0xFF) から数値を2個づつ取り出し、Uint16Array(0x0000 - 0xFFFF) にパックします。
-パック後の値は、UTF16 セーフで SQLiteセーフ な値になります。
+Doubler は Uint8Array(0x00 - 0xFF) から数値を2個づつ取り出し、Uint16Array(0x0000 - 0xFFFF) にエンコードします。
+エンコード後の値は、UTF16 セーフで SQLiteセーフ な値になります。
 
 ## Benchmark
 
