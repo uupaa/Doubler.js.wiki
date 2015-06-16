@@ -1,6 +1,9 @@
 
 ## API
 
+Doubler オブジェクトは WebModule 名前空間に配置されています。  
+利用時は `window.WebModule.Doubler.xxx` と記述してください。
+
 ```js
 var Doubler = {
     "encode":   Doubler_encode, // Doubler.encode(source:Uint8Array):Uint16Array
