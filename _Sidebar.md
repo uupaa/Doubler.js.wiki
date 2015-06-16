@@ -1,2 +1,3 @@
-- [Home](./Home)
-    - [API](./Doubler)
+[Home](./Home)
+
+- [API](./Doubler)
