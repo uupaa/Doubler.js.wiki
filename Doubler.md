@@ -1,8 +1,9 @@
+## Namespace
+
+Doubler オブジェクトは、WebModule 名前空間以下に配置(`GLOBAL.WebModule.Doubler`)されています。  
+[GLOBAL 名前空間](https://github.com/uupaa/WebModule/wiki/WebModuleIdiom)に直接配置(`GLOBAL.Doubler`)するには、Doubler.js を読み込む前に [`WebModule.publish = true;`](https://github.com/uupaa/WebModule/wiki/WebModule.js) を実行してください。
 
 ## API
-
-Doubler オブジェクトは WebModule 名前空間に配置されています。  
-利用時は `window.WebModule.Doubler.xxx` と記述してください。
 
 ```js
 var Doubler = {
